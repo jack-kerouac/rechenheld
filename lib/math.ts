@@ -1,24 +1,36 @@
-import { Calculation } from "./types";
+import { Calculation, Stufe } from "./types";
 
 export function generateCalculations(
-  stufe: 1 | 2 | 3,
+  stufe: Stufe,
   count: number
 ): Calculation[] {
   const pool = buildPool(stufe);
   shuffle(pool);
-  // Problems with a 0 operand are trivial and make up ~1/3 of the pool; allow at most one per round.
-  const firstZero = pool.find(hasZeroOperand);
+  // Trivial problems (a 0 operand, or a factor of 1) are a large share of the pool; allow at most one per round.
+  const firstTrivial = pool.find(isTrivial);
   return pool
-    .filter((c) => c === firstZero || !hasZeroOperand(c))
+    .filter((c) => c === firstTrivial || !isTrivial(c))
     .slice(0, count);
 }
 
-function hasZeroOperand(c: Calculation): boolean {
+function isTrivial(c: Calculation): boolean {
+  if (c.op === "·") return c.a === 1 || c.b === 1;
   return c.a === 0 || c.b === 0;
 }
 
-function buildPool(stufe: 1 | 2 | 3): Calculation[] {
+function buildPool(stufe: Stufe): Calculation[] {
   const pool: Calculation[] = [];
+
+  if (stufe === 4) {
+    // Kleines Einmaleins: factors 1–10.
+    for (let a = 1; a <= 10; a++) {
+      for (let b = 1; b <= 10; b++) {
+        pool.push({ a, b, op: "·", answer: a * b });
+      }
+    }
+    return pool;
+  }
+
   const range = stufe <= 2 ? 10 : 20;
 
   for (let a = 0; a <= range; a++) {

@@ -11,7 +11,7 @@ create table battles (
   id uuid primary key default gen_random_uuid(),
   challenger_id uuid not null references players(id),
   opponent_id uuid references players(id),
-  stufe int not null check (stufe between 1 and 3),
+  stufe int not null check (stufe between 1 and 4),
   calculations jsonb not null,
   created_at timestamptz not null default now()
 );
@@ -19,7 +19,7 @@ create table battles (
 create table rounds (
   id uuid primary key default gen_random_uuid(),
   player_id uuid not null references players(id),
-  stufe int not null check (stufe between 1 and 3),
+  stufe int not null check (stufe between 1 and 4),
   started_at timestamptz not null,
   finished_at timestamptz,
   correct_count int,

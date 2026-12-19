@@ -4,17 +4,10 @@ import { useState, useEffect, useRef } from "react";
 import { usePlayer } from "@/components/player-provider";
 import { supabase } from "@/lib/supabase";
 import { generateCalculations } from "@/lib/math";
-import { Battle, Player, Round, Stufe, STUFE_LABELS } from "@/lib/types";
+import { Battle, Player, Round, Stufe, STUFE_LABELS, STUFE_SUBTITLES, STUFEN } from "@/lib/types";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-const STUFEN: Stufe[] = [1, 2, 3];
-
-const STUFE_SUBTITLES: Record<Stufe, string> = {
-  1: "Plus bis 10",
-  2: "Plus & Minus bis 10",
-  3: "Plus & Minus bis 20",
-};
 
 export default function DuellPage() {
   const { player, notificationsEnabled, subscribeToNotifications } = usePlayer();
@@ -206,7 +199,7 @@ export default function DuellPage() {
                     }`}
                   >
                     <div className="flex gap-1">
-                      {[1, 2, 3].map((dot) => (
+                      {STUFEN.map((dot) => (
                         <div
                           key={dot}
                           className={`w-2 h-2 rounded-full ${

@@ -3,10 +3,9 @@
 import { Suspense, useState, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
-import { PracticeLeaderboardEntry, Stufe } from "@/lib/types";
+import { PracticeLeaderboardEntry, Stufe, STUFEN } from "@/lib/types";
 import Link from "next/link";
 
-const STUFEN: Stufe[] = [1, 2, 3];
 
 function getWeekRange(offsetWeeks: number): string {
   const now = new Date();
@@ -93,7 +92,7 @@ function FleissigsteContent() {
             }`}
           >
             <div className="flex gap-1">
-              {[1, 2, 3].map((dot) => (
+              {STUFEN.map((dot) => (
                 <div
                   key={dot}
                   className={`w-2 h-2 rounded-full ${

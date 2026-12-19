@@ -3,10 +3,9 @@
 import { Suspense, useState, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
-import { LeaderboardEntry, Stufe } from "@/lib/types";
+import { LeaderboardEntry, Stufe, STUFEN } from "@/lib/types";
 import Link from "next/link";
 
-const STUFEN: Stufe[] = [1, 2, 3];
 
 function formatInterval(interval: string): { short: string; long: string } {
   const match = interval.match(/(\d+):(\d+):(\d+)\.?(\d*)/);
@@ -118,7 +117,7 @@ function SchnellsteContent() {
             }`}
           >
             <div className="flex gap-1">
-              {[1, 2, 3].map((dot) => (
+              {STUFEN.map((dot) => (
                 <div
                   key={dot}
                   className={`w-2 h-2 rounded-full ${

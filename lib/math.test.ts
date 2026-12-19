@@ -50,8 +50,30 @@ describe("generateCalculations", () => {
     }
   });
 
+  it("stufe 4: only multiplication, factors 1–10", () => {
+    const calcs = generateCalculations(4, 200);
+    expect(calcs.length).toBeGreaterThan(10);
+    for (const c of calcs) {
+      expect(c.op).toBe("·");
+      expect(c.a).toBeGreaterThanOrEqual(1);
+      expect(c.a).toBeLessThanOrEqual(10);
+      expect(c.b).toBeGreaterThanOrEqual(1);
+      expect(c.b).toBeLessThanOrEqual(10);
+      expect(c.answer).toBe(c.a * c.b);
+    }
+  });
+
+  it("stufe 4: at most one calculation with a factor of 1 per round", () => {
+    for (let i = 0; i < 100; i++) {
+      const calcs = generateCalculations(4, 10);
+      expect(calcs).toHaveLength(10);
+      const ones = calcs.filter((c) => c.a === 1 || c.b === 1);
+      expect(ones.length).toBeLessThanOrEqual(1);
+    }
+  });
+
   it("no results are negative", () => {
-    for (const stufe of [1, 2, 3] as const) {
+    for (const stufe of [1, 2, 3, 4] as const) {
       const calcs = generateCalculations(stufe, 200);
       for (const c of calcs) {
         expect(c.answer).toBeGreaterThanOrEqual(0);
@@ -70,11 +92,13 @@ describe("generateCalculations", () => {
   });
 
   it("answers are correct", () => {
-    for (const stufe of [1, 2, 3] as const) {
+    for (const stufe of [1, 2, 3, 4] as const) {
       const calcs = generateCalculations(stufe, 100);
       for (const c of calcs) {
         if (c.op === "+") {
           expect(c.answer).toBe(c.a + c.b);
+        } else if (c.op === "·") {
+          expect(c.answer).toBe(c.a * c.b);
         } else {
           expect(c.answer).toBe(c.a - c.b);
         }

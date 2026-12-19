@@ -1,12 +1,29 @@
-export type Op = "+" | "-";
+export type Op = "+" | "-" | "·";
 
-export type Stufe = 1 | 2 | 3;
+export type Stufe = 1 | 2 | 3 | 4;
+
+export const STUFEN: Stufe[] = [1, 2, 3, 4];
 
 export const STUFE_LABELS: Record<Stufe, string> = {
   1: "Addition bis 10",
   2: "+ und − bis 10",
   3: "+ und − bis 20",
+  4: "Einmaleins",
 };
+
+export const STUFE_SUBTITLES: Record<Stufe, string> = {
+  1: "Plus bis 10",
+  2: "Plus & Minus bis 10",
+  3: "Plus & Minus bis 20",
+  4: "Einmaleins (Mal bis 10 · 10)",
+};
+
+/** Largest possible answer for a Stufe (used to size the answer input). */
+export function maxAnswerFor(stufe: Stufe): number {
+  if (stufe <= 2) return 10;
+  if (stufe === 3) return 20;
+  return 100;
+}
 
 export type Calculation = {
   a: number;
